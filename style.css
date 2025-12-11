@@ -1,0 +1,258 @@
+/* --- CONFIGURAÇÕES GERAIS --- */
+:root {
+    --bg-color: #0a0a0a;
+    --text-main: #e0e0e0;
+    --text-muted: #888888;
+    --accent: #d4af37;
+    --font-display: 'Cinzel', serif;
+    --font-body: 'Manrope', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden; /* OBRIGATÓRIO: Impede rolagem lateral */
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    position: relative; /* Garante que elementos absolutos respeitem o corpo */
+}
+
+a { text-decoration: none; color: inherit; cursor: none; }
+
+/* --- CURSOR PERSONALIZADO --- */
+.cursor, .cursor-follower {
+    position: fixed; top: 0; left: 0; border-radius: 50%; pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%);
+}
+.cursor { width: 8px; height: 8px; background: var(--text-main); }
+.cursor-follower {
+    width: 40px; height: 40px; border: 1px solid rgba(255,255,255,0.3);
+    transition: transform 0.1s, width 0.3s, height 0.3s;
+}
+
+/* --- NAV (Glassmorphism & Responsivo) --- */
+nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.5rem 4rem; position: fixed; width: 100%; top: 0; z-index: 1000;
+    background: rgba(10, 10, 10, 0.7);
+    backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.logo { font-family: var(--font-display); font-size: 1.5rem; letter-spacing: 2px; font-weight: 700; color: #fff; z-index: 1001; }
+.logo .dot { color: var(--accent); }
+
+/* Menu Desktop Padrão */
+.menu-links { display: flex; align-items: center; }
+.menu-links a { 
+    margin-left: 2rem; font-size: 0.8rem; text-transform: uppercase; 
+    letter-spacing: 1.5px; color: #e0e0e0; font-weight: 500; transition: 0.3s; 
+}
+.menu-links a:hover { color: var(--accent); }
+
+.cta-nav { 
+    border: 1px solid rgba(255,255,255,0.3); padding: 0.6rem 1.8rem; 
+    border-radius: 0; color: #fff !important; 
+}
+.cta-nav:hover { background: var(--accent); border-color: var(--accent); color: #000 !important; }
+
+/* Ícone Hamburger (Escondido no Desktop) */
+.menu-icon { display: none; cursor: pointer; flex-direction: column; gap: 6px; z-index: 1001; }
+.bar { width: 30px; height: 2px; background-color: #fff; transition: 0.4s; }
+
+/* --- HERO --- */
+.hero {
+    height: 100vh; position: relative; display: flex; align-items: center; padding: 0 4rem;
+    background: url('https://images.unsplash.com/photo-1600607686527-6fb886090705?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80') no-repeat center/cover;
+}
+.hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10,10,10,0.6); }
+.hero-text { position: relative; z-index: 2; max-width: 800px; }
+.hero-text h4 { color: var(--accent); text-transform: uppercase; letter-spacing: 4px; font-size: 0.9rem; margin-bottom: 1rem; }
+.hero-text h1 { font-family: var(--font-display); font-size: 5rem; line-height: 1.1; margin-bottom: 2rem; }
+
+/* --- PROJETOS (Sticky Layout) --- */
+.projects-container { padding: 10rem 4rem; }
+.project-row { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15rem; position: relative; }
+.project-row.reverse { flex-direction: row-reverse; }
+
+.project-desc { width: 35%; position: sticky; top: 30vh; padding-right: 2rem; }
+.project-row.reverse .project-desc { padding-right: 0; padding-left: 2rem; text-align: right; }
+
+.project-desc span { color: var(--accent); font-family: var(--font-display); display: block; margin-bottom: 1rem; }
+.project-desc h2 { font-size: 3rem; margin-bottom: 1.5rem; line-height: 1.2; }
+.project-desc p { color: var(--text-muted); margin-bottom: 2rem; font-size: 1.1rem; }
+.details-link { border-bottom: 1px solid var(--accent); padding-bottom: 5px; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px; }
+
+.project-img { width: 55%; height: 80vh; overflow: hidden; }
+.project-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.5s ease; filter: grayscale(30%); }
+.project-row:hover .project-img img { transform: scale(1.1); filter: grayscale(0%); }
+
+/* Botão Flutuante */
+.whatsapp-float { position: fixed; bottom: 30px; right: 30px; display: flex; align-items: center; gap: 10px; z-index: 90; }
+.whatsapp-float .icon-box { width: 60px; height: 60px; background: #25d366; border-radius: 50%; display: flex; justify-content: center; align-items: center; color: white; font-size: 28px; }
+.whatsapp-float span { background: #fff; color: #000; padding: 5px 10px; border-radius: 4px; font-size: 0.8rem; opacity: 0; transition: 0.3s; }
+.whatsapp-float:hover span { opacity: 1; }
+
+/* =========================================
+   RESPONSIVIDADE (MOBILE & TABLET)
+   ========================================= */
+@media (max-width: 1024px) {
+    /* 1. Desativa Cursor Personalizado (Touchscreen não precisa) */
+    .cursor, .cursor-follower { display: none !important; }
+    * { cursor: auto !important; }
+    a, button, .submit-btn { cursor: pointer !important; }
+
+    /* 2. Ajuste do Nav (Menu Hamburger) */
+    nav { padding: 1rem 1.5rem; }
+    .menu-icon { display: flex; } /* Mostra o icone */
+    
+    .menu-links {
+        position: fixed;
+        top: 0; right: -100%; /* Começa escondido */
+        width: 100%; height: 100vh;
+        background: #000;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+        transition: 0.5s ease;
+        z-index: 1000;
+    }
+    .menu-links.active { right: 0; } /* Entra na tela */
+    .menu-links a { font-size: 1.5rem; margin: 0; }
+    
+    /* Animação do X no menu */
+    .menu-icon.open .bar:nth-child(1) { transform: rotate(-45deg) translate(-5px, 6px); }
+    .menu-icon.open .bar:nth-child(2) { opacity: 0; }
+    .menu-icon.open .bar:nth-child(3) { transform: rotate(45deg) translate(-5px, -6px); }
+
+    /* 3. Hero Section */
+    .hero { 
+        padding: 0 1rem; /* Reduzi um pouco o padding lateral */
+        text-align: center; 
+        justify-content: flex-end; 
+    }
+    
+    .hero-text {
+        width: 100%; /* Garante que o container use a largura disponível */
+        max-width: 100%;
+        padding: 0 10px; /* Margem de segurança interna */
+    }
+
+    .hero-text h4 {
+        font-size: 0.7rem; /* Reduzido para não brigar com o título */
+        letter-spacing: 2px; /* Espaçamento menor (era 4px) para caber na tela */
+    }
+
+    .hero-text h1 { 
+        font-size: 10vw; /* TRUQUE DE MESTRE: O tamanho agora é 10% da largura da tela */
+        line-height: 1.2;
+        word-wrap: break-word; /* Quebra a palavra se for absolutamente necessário */
+    }
+    .scroll-indicator { display: none; }
+
+    /* 4. Projetos (Desempilhar Sticky) */
+    .projects-container { padding: 5rem 1.5rem; }
+    
+    .project-row { 
+        flex-direction: column-reverse; /* Imagem em cima, Texto embaixo */
+        margin-bottom: 6rem; 
+        gap: 1.5rem;
+    }
+    .project-row.reverse { flex-direction: column-reverse; } /* Mantém padrão */
+
+    .project-desc { 
+        width: 100%; 
+        position: static; /* Remove o sticky */
+        padding: 0; 
+        text-align: left !important; /* Força alinhamento a esquerda */
+    }
+    .project-desc h2 { font-size: 2rem; }
+    
+    .project-img { 
+        width: 100%; 
+        height: 50vh; /* Altura menor no mobile */
+    }
+
+    /* 5. Seções Gerais */
+    .manifesto { padding: 5rem 1.5rem; }
+    .big-text { font-size: 1.5rem; }
+    
+    .contact-dark { padding: 5rem 1.5rem; }
+    .contact-wrapper { flex-direction: column; gap: 3rem; }
+    .contact-text h2 { font-size: 2rem; }
+}
+
+/* --- MANIFESTO --- */
+.manifesto {
+    padding: 8rem 4rem; text-align: center; background: #0f0f0f;
+    display: flex; justify-content: center;
+}
+.content-narrow { max-width: 800px; }
+.manifesto h3 { color: var(--accent); text-transform: uppercase; letter-spacing: 3px; margin-bottom: 2rem; }
+.big-text { font-family: var(--font-display); font-size: 2.5rem; line-height: 1.4; color: #fff; margin-bottom: 3rem; }
+.signature { font-style: italic; color: var(--text-muted); font-family: serif; }
+
+/* --- CONTATO --- */
+.contact-dark { padding: 8rem 4rem; display: flex; justify-content: center; border-top: 1px solid #222; }
+.contact-wrapper { display: flex; width: 100%; max-width: 1200px; gap: 4rem; }
+.contact-text { flex: 1; }
+.contact-text h2 { font-family: var(--font-display); font-size: 3rem; margin-bottom: 2rem; }
+.info-list { margin-top: 3rem; list-style: none; color: var(--text-muted); line-height: 2; }
+
+.minimal-form { flex: 1; display: flex; flex-direction: column; gap: 3rem; }
+.input-group { position: relative; }
+.input-group input, .input-group textarea {
+    width: 100%; background: transparent; border: none; color: #fff;
+    font-size: 1.2rem; padding: 10px 0; font-family: var(--font-body);
+}
+.input-group textarea { resize: none; height: 50px; }
+.input-group label {
+    position: absolute; top: 10px; left: 0; color: #555; pointer-events: none;
+    transition: 0.3s ease all; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px;
+}
+.input-group .line {
+    position: absolute; bottom: 0; left: 0; width: 100%; height: 1px; background: #333;
+    transition: 0.3s;
+}
+/* Animação do Form */
+.input-group input:focus ~ .line, .input-group input:valid ~ .line,
+.input-group textarea:focus ~ .line, .input-group textarea:valid ~ .line { background: var(--accent); }
+
+.input-group input:focus ~ label, .input-group input:valid ~ label,
+.input-group textarea:focus ~ label, .input-group textarea:valid ~ label {
+    top: -20px; font-size: 0.7rem; color: var(--accent);
+}
+.input-group input:focus, .input-group textarea:focus { outline: none; }
+
+.submit-btn {
+    background: transparent; border: 1px solid #333; color: #fff;
+    padding: 1.5rem; text-transform: uppercase; letter-spacing: 2px;
+    cursor: none; transition: 0.3s; text-align: left; display: flex; justify-content: space-between;
+}
+.submit-btn:hover { background: var(--accent); border-color: var(--accent); color: #000; }
+
+/* --- FLOAT BTN WHATSAPP (Redesenhado) --- */
+.whatsapp-float {
+    position: fixed; bottom: 30px; right: 30px;
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none; z-index: 90;
+}
+.whatsapp-float span {
+    background: #fff; color: #000; padding: 5px 10px; border-radius: 4px;
+    font-size: 0.8rem; font-weight: 700; opacity: 0; transform: translateX(20px); transition: 0.3s;
+}
+.whatsapp-float:hover span { opacity: 1; transform: translateX(0); }
+.whatsapp-float .icon-box {
+    width: 60px; height: 60px; background: #25d366; border-radius: 50%;
+    display: flex; justify-content: center; align-items: center; color: white; font-size: 28px;
+    box-shadow: 0 0 20px rgba(37, 211, 102, 0.4);
+}
+

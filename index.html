@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARQ | Design de Autor</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Manrope:wght@300;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <nav>
+    <div class="logo">SEU NOME <span class="dot">.</span></div>
+    
+    <div class="menu-icon" id="menuToggle">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+    </div>
+
+    <div class="menu-links" id="navLinks">
+        <a href="#projetos" onclick="closeMenu()">Obras</a>
+        <a href="#atelier" onclick="closeMenu()">Atelier</a>
+        <a href="#contato" class="cta-nav" onclick="closeMenu()">Iniciar Projeto</a>
+    </div>
+</nav>
+
+    <a href="#" id="floatBtn" class="whatsapp-float">
+        <span>Agendar</span>
+        <div class="icon-box"><i class="fab fa-whatsapp"></i></div>
+    </a>
+
+    <header class="hero">
+        <div class="hero-overlay"></div>
+        <video autoplay muted loop playsinline class="video-bg">
+            <source src="" type="video/mp4"> 
+        </video>
+        <div class="hero-text">
+            <h4>Arquitetura Sensorial</h4>
+            <h1>O Vazio <br>Moldado.</h1>
+            <div class="scroll-indicator">
+                <span>Explore</span>
+                <div class="line"></div>
+            </div>
+        </div>
+    </header>
+
+    <section id="projetos" class="projects-container">
+        
+        <div class="project-row">
+            <div class="project-desc">
+                <span>01 — Residencial</span>
+                <h2>Casa da Falésia</h2>
+                <p>Concreto aparente, vidro e a integração total com o horizonte marítimo.</p>
+                <a href="#" class="details-link">Ver Detalhes</a>
+            </div>
+            <div class="project-img">
+                <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Casa Falésia">
+            </div>
+        </div>
+
+        <div class="project-row reverse">
+            <div class="project-desc">
+                <span>02 — Corporativo</span>
+                <h2>Nexus Office</h2>
+                <p>Minimalismo corporativo focado em produtividade e bem-estar acústico.</p>
+                <a href="#" class="details-link">Ver Detalhes</a>
+            </div>
+            <div class="project-img">
+                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Nexus Office">
+            </div>
+        </div>
+
+        <div class="project-row">
+            <div class="project-desc">
+                <span>03 — Interiores</span>
+                <h2>Penthouse 404</h2>
+                <p>Uma releitura do clássico com texturas naturais e iluminação cênica.</p>
+                <a href="#" class="details-link">Ver Detalhes</a>
+            </div>
+            <div class="project-img">
+                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Penthouse">
+            </div>
+        </div>
+
+    </section>
+
+    <section id="atelier" class="manifesto">
+        <div class="content-narrow">
+            <h3>O Atelier</h3>
+            <p class="big-text">"Não desenhamos apenas paredes. Desenhamos a luz, o som e o silêncio que habitam entre elas."</p>
+            <div class="signature">Seu Nome, Arquiteto Chefe.</div>
+        </div>
+    </section>
+
+    <section id="contato" class="contact-dark">
+        <div class="contact-wrapper">
+            <div class="contact-text">
+                <h2>Vamos materializar <br>sua visão?</h2>
+                <p>Preencha para uma consultoria exclusiva via WhatsApp.</p>
+                
+                <ul class="info-list">
+                    <li>SP | Av. Europa, 120</li>
+                    <li>contato@seusite.com</li>
+                </ul>
+            </div>
+
+            <form id="wppForm" class="minimal-form">
+                <div class="input-group">
+                    <input type="text" id="nome" required>
+                    <label>Seu Nome</label>
+                    <span class="line"></span>
+                </div>
+                
+                <div class="input-group">
+                    <input type="text" id="empresa">
+                    <label>Empresa / Local (Opcional)</label>
+                    <span class="line"></span>
+                </div>
+
+                <div class="input-group">
+                    <textarea id="mensagem" required></textarea>
+                    <label>Sobre o Projeto</label>
+                    <span class="line"></span>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Enviar Solicitação <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
